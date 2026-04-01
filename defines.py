@@ -153,11 +153,11 @@ def send_sync_write(ser, start_addr, data_dict):
     return send_packet(ser, BROADCAST_ID, INST_SYNC_WRITE, params)
 
 # 二级抽象：写什么？
-def set_wheel_mode(ser, servo_id):
+def set_wheel_mode_single(ser, servo_id):
     """切换到轮子模式：往地址 33 写 1"""
     send_write(ser, servo_id, STS_MODE, [1])
 
-def set_joint_mode(ser, servo_id):
+def set_joint_mode_single(ser, servo_id):
     """切换回关节模式：往地址 33 写 0"""
     send_write(ser, servo_id, STS_MODE, [0])
 

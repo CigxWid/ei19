@@ -29,19 +29,15 @@ with serial.Serial(PORT, BAUDRATE, timeout=0.5) as ser:
             vx += SPEED
         if keyboard.is_pressed('a'):
             vx -= SPEED
-        if keyboard.is_pressed('q'):
-            w -= SPEED
         if keyboard.is_pressed('e'):
+            w -= SPEED
+        if keyboard.is_pressed('q'):
             w += SPEED
         
         if keyboard.is_pressed('esc'):
             break
 
-
-        if spin:
-            spin_multi(ser, {7: 400, 8: 400, 9: 400})
-        else:
-            apply_motion(ser, vx, vy, w)
+        apply_motion(ser, vx, vy, w)
 
         time.sleep(0.05)
     #cfgs = load_calibration(f"C:\\Users\\LiHua\\.cache\\huggingface\\lerobot\\calibration\\robots\\so_follower\\my_awesome_follower_arm.json")
