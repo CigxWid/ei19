@@ -22,9 +22,9 @@ def load_calibration(json_path):
 
 
 # ─── 配置区（根据实际情况修改）────────────────────────────
-PORT     = "COM5"
+PORT     = "COM4"
 BAUDRATE = 1_000_000
-SERVO_ID = 8 # 广播
+
 # ──────────────────────────────────────────────────────────
 
 #波特率定义
@@ -381,7 +381,7 @@ def wheel_data(speed, acc=50):
     lo, hi = encode_speed(speed)
     return [acc, 0, 0, 0, 0, lo, hi]
 def compute_wheels(vx, vy, w=0):
-    v1 =  vx - vy - w   # 左前
+    v1 =  vx - vy + w   # 左前
     v2 =  vx + vy + w   # 右前
     v3 = -vx      + w   # 后轮
     return {
@@ -389,8 +389,8 @@ def compute_wheels(vx, vy, w=0):
         9: v2,
         8: v3
     }
-def apply_motion(ser, vx, vy):
-    speeds = compute_wheels(vx, vy)
+def apply_motion(ser, vx, vy, w=0):
+    speeds = compute_wheels(vx, vy, w)
 
     data = {
         sid: wheel_data(int(speed))
