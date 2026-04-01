@@ -381,9 +381,9 @@ def wheel_data(speed, acc=50):
     lo, hi = encode_speed(speed)
     return [acc, 0, 0, 0, 0, lo, hi]
 def compute_wheels(vx, vy, w=0):
-    v1 =  vx - vy + w   # 左前
-    v2 =  vx + vy + w   # 右前
-    v3 = -vx      + w   # 后轮
+    v1 = int(-vx*0.866 - vy*0.500 + w)   # 左前
+    v2 = int(-vx*0.866 + vy*0.500 + w)   # 右前
+    v3 = int(vx      + w)   # 后轮
     return {
         7: v1,
         9: v2,
